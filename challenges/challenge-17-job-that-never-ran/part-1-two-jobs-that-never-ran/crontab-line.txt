@@ -1,0 +1,1 @@
+* * * * * @BOX@/report.sh > @BOX@/report-$(date +%F).log 2>&1

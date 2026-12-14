@@ -1,0 +1,5 @@
+# A hosts file for challenge 6, part 2, in the format of /etc/hosts:
+# an address, then one or more names for it. Lines starting with # are comments.
+# lookup.mjs and ask.sh read this file instead of /etc/hosts, so you can change it without sudo.
+192.0.2.10   daftar.test
+127.0.0.1    localhost

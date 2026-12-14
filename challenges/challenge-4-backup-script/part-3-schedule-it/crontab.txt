@@ -1,0 +1,5 @@
+# One line for your crontab: run backup.sh every night.
+# The five fields are: minute hour day-of-month month day-of-week, then the command.
+# This line works when you paste the command into your terminal, and fails in cron.
+# Fix it, then run the test. The README says how.
+0 2 * * * ./backup.sh ~/daftar/data ~/backups > backup-$(date +%F).log

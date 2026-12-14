@@ -1,0 +1,20 @@
+# lnx-c5-daftar.service: daftar-api as a systemd user service (challenge 5, part 1).
+# First replace YOU with your user name everywhere. echo "$USER" prints it.
+# Then fix the three problems the README describes, and install the file:
+#   mkdir -p ~/.config/systemd/user
+#   cp challenges/challenge-5-a-service/part-1-the-unit-file/lnx-c5-daftar.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+
+[Unit]
+Description=daftar-api, the notes app of challenge 5
+
+[Service]
+Type=exec
+WorkingDirectory=/home/YOU/linux-challenges/daftar-api
+ExecStart=node daftar-api/server.mjs
+Environment=PORT=3005
+Environment=DATA_DIR=sandbox/c5/data
+# TODO: what should systemd do when daftar-api crashes, and how long should it wait first? (chapter 7.3)
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,4 @@
+# The office desk's hosts lines for the shop, as /etc/hosts would hold them.
+# ask.sh reads this file instead of /etc/hosts, so nothing on your machine changes.
+# Old address, written down before the shop moved:
+192.0.2.10 shop.lnx-c18.test

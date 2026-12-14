@@ -1,0 +1,13 @@
+# Part 4 results
+
+Constructed from the documented output formats of findmnt(8) and mount(8) in util-linux 2.39.3 (the messages in misc-utils/findmnt-verify.c and libmount) and of the scripts themselves, not recorded. To be re-recorded on Ubuntu 24.04. Made-up user amina, repository at /home/amina/linux-challenges, and the made-up UUID of part 2. The exit code 32 for a failed mount is from mount(8), section RETURN CODES. The `sudo:` lines and the lines about the other mounts are left out.
+
+| # | Command | Output | Note | Kind |
+|---|---|---|---|---|
+| 1 | `bash .../plant-old-line.sh` | `added a teammate's old line to sandbox/c20/fstab:`<br>`  UUID=8c1f0a52-3b6e-4d2a-9f41-2e7d5c90ab13 /home/amina/linux-challenges/sandbox/c20/mnt/shop-data ext4 defaults,nofail 0 2`<br>`  # backup disk for the photos, added in March`<br>`  UUID=0b6d2f4e-91a3-4c57-8e2a-7f1c3d5b9a60 /home/amina/linux-challenges/sandbox/c20/mnt/old-backup ext4 defaults 0 2`<br>`Next: part-4-bad-fstab-line/fix-fstab.sh` | the situation | constructed |
+| 2 | `bash .../fix-fstab.sh` (the starter) | `findmnt --verify:`<br>`/home/amina/linux-challenges/sandbox/c20/mnt/old-backup`<br>`   [W] unreachable: UUID=0b6d2f4e-91a3-4c57-8e2a-7f1c3d5b9a60`<br>`0 parse errors, 0 errors, 1 warning`<br>`mount -a:`<br>`mount: /home/amina/linux-challenges/sandbox/c20/mnt/old-backup: can't find UUID=0b6d2f4e-91a3-4c57-8e2a-7f1c3d5b9a60.`<br>`mount: /home/amina/linux-challenges/sandbox/c20/mnt/old-backup: can't find UUID=0b6d2f4e-91a3-4c57-8e2a-7f1c3d5b9a60.`<br>`mount -a -T exit code: 32` | TODO 1 and 2: nothing was changed, so the proof fails the same way | constructed |
+| 3 | `bash .../fix-fstab.sh` (TODO 1 and 2 fixed) | (the same warning and the first error, before the change)<br>`mount -a -T exit code: 0`<br>`sandbox/c20/fstab:`<br>`  UUID=8c1f0a52-... .../mnt/shop-data ext4 defaults,nofail 0 2`<br>`  # backup disk for the photos, added in March`<br>`  # UUID=0b6d2f4e-91a3-4c57-8e2a-7f1c3d5b9a60 .../mnt/old-backup ext4 defaults 0 2`<br>`saved sandbox/c20/evidence/p4.env.` | shop-data is already mounted, so `mount -a` has nothing to do | constructed |
+| 4 | `cat sandbox/c20/evidence/p4.env` | `mount_rc=0`<br>`old_active=0`<br>`old_active_without_nofail=0`<br>`bak_old=1`<br>`shop_line=1`<br>`shop_fstype=ext4` | what the second test reads | constructed |
+| 5 | `node --test .../part-4-bad-fstab-line/test.mjs` | two `✔` lines<br>`ℹ pass 2`<br>`ℹ fail 0` | fact: `c20.p4.mount_exit_code` 0 | constructed |
+
+`bash tools/test-all.sh challenge-20-new-disk` on macOS 26.6, 2026-11-20 (recorded): part 4 starter `pass 0, fail 1, skipped 1`; reference `pass 1, fail 0, skipped 1`.

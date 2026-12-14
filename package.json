@@ -1,0 +1,10 @@
+{
+  "name": "linux-challenges",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node toolkit/check-setup.mjs",
+    "test": "node --test"
+  }
+}

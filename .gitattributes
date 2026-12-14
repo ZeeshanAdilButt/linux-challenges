@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.sh text eol=lf
+# Challenge 0 part 2 ships one script with Windows line endings on purpose.
+challenges/challenge-0-setup/part-2-safety-and-line-endings/hello.sh -text

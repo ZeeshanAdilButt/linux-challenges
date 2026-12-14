@@ -1,0 +1,12 @@
+# Reference run: challenge 22, part 2
+
+Recorded on Ubuntu 24.04.5 in WSL2 (kernel 6.6, systemd 255, Node.js 22) on 2026-12-13, as the user amina with `setup.sh` and the reference `limits.conf` of part 1 installed. The machine has swap; `setup.sh` put `MemorySwapMax=0` in the unit, which is why the kill happens. Times and PIDs will differ. The memory peak that systemd prints is not reliable on WSL2. `oom_lines` counts every `oom-kill` line in the user journal, so it is 1 for one big order and more if you sent more.
+
+| Command | Output | Note |
+|---|---|---|
+| `bash .../big-order.sh` | `big order sent: the oven starts to grow` | SIGUSR2 to the main process only |
+| `journalctl --user -u lnx-c22-oven -n 12 -o cat` | `big order sent` is not in the journal; it shows `oven: holding 100 MiB` / `oven: holding 110 MiB` / `oven: holding 120 MiB` / `oven: holding 130 MiB` / `lnx-c22-oven.service: A process of this unit has been killed by the OOM killer.` / `lnx-c22-oven.service: Main process exited, code=killed, status=9/KILL` / `lnx-c22-oven.service: Failed with result 'oom-kill'.` / `lnx-c22-oven.service: Consumed 3.669s CPU time.` / `lnx-c22-oven.service: Scheduled restart job, restart counter is at 1.` / `Starting lnx-c22-oven.service - Challenge 22 oven controller (lnx-c22)...` / `Started lnx-c22-oven.service - Challenge 22 oven controller (lnx-c22).` / `oven: 30 helpers started, 0 refused` | the kill came after 130 MiB, and the oven was back two seconds later |
+| `systemctl --user status lnx-c22-oven --no-pager` | `     Active: active (running) since Sun 2026-12-13 22:43:29 PKT; 3s ago` / `   Main PID: 18868 (node)` / `      Tasks: 37 (limit: 14999)` / `     Memory: 16.7M (max: 150.0M swap max: 0B available: 133.2M peak: 18.6M)` | `swap max: 0B` is `MemorySwapMax=0` |
+| `bash .../oom-report.sh` (starter) | `active=active` / `main_pid=18868` / `memory_max=157286400` / `saved: sandbox/c22/p2/report.txt` | |
+| `bash .../reference/oom-report.sh` | `active=active` / `main_pid=18868` / `memory_max=157286400` / `nrestarts=1` / `oom_lines=3` / `last_holding=130` / `saved: sandbox/c22/p2/report.txt` | `oom_lines=3` because this journal held three big orders |
+| `node --test .../part-2-watch-the-oom-kill/test.mjs` | `✔ oom-report.sh reads NRestarts and counts oom-kill in the journal` / `✔ the oven was killed at its limit and systemd restarted it` / `ℹ pass 2` | facts `c22.p2.nrestarts_count` 1, `c22.p2.oom_lines_count` 3, `c22.p2.last_holding_mib` 130 |

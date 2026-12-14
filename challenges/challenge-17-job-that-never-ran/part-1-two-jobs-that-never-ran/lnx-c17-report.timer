@@ -1,0 +1,8 @@
+[Unit]
+Description=Challenge 17 report, every night
+
+[Timer]
+OnCalendar=2025-01-01 02:30:00
+
+[Install]
+WantedBy=timers.target

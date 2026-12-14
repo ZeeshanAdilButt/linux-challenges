@@ -1,0 +1,13 @@
+# Recorded run: challenge 0, part 1
+
+Recorded on macOS 26.6 (bash 3.2.57, Node.js 26.4.0) on 2026-11-15, in a fresh starter copy made with `node tools/make_starter.mjs`, so `facts.json` did not exist yet. Test durations are cut. The constructed rows at the end show the same check on Ubuntu 24.04 in WSL2: constructed from the format in `toolkit/check-setup.mjs`, not recorded, to be re-recorded on Ubuntu 24.04.
+
+| Command | Output | Note |
+|---|---|---|
+| `node --test challenges/challenge-0-setup/part-1-check-your-toolkit/test.mjs` | `✖ the toolkit check has run on this machine` / `✖ no hard check failed` / `✖ the environment is one the course supports` / `✖ at least 2 GB of disk is free` / `ℹ pass 0` / `ℹ fail 4` | recorded; the first message reads `No facts from the check yet. Run: node toolkit/check-setup.mjs` |
+| `node toolkit/check-setup.mjs` | `warn  Environment              macOS. Modules 1 to 7 work here, except parts that need Linux users or /proc; modules 8 to 17 need WSL2, a VM or a Codespace.` / `ok    Node.js                  v26.4.0` / `ok    bash                     3.2.57(1)-release` / `ok    Git                      git version 2.54.0` / `ok    Free disk (this folder)  505.4 GB` / `ok    Memory this system sees  24 GB` / `ok    Script line endings      LF` / `All hard checks passed.` | recorded; exit code 0 |
+| `cat facts.json` | `"c0.p1.disk_free_gb": 505.4,` / `"c0.p1.environment_name": "macos",` / `"c0.p1.fail_count": 0,` / `"c0.p1.memory_gb": 24,` / `"c0.p1.node_major": 26` | recorded; the braces are left out |
+| `node --test challenges/challenge-0-setup/part-1-check-your-toolkit/test.mjs` | `✔ the toolkit check has run on this machine` / `✔ no hard check failed` / `✔ the environment is one the course supports` / `✔ at least 2 GB of disk is free` / `ℹ pass 4` / `ℹ fail 0` | recorded |
+| `node toolkit/check-setup.mjs` (Ubuntu 24.04, WSL2) | `ok    Environment              wsl2` / `ok    Distribution             Ubuntu 24.04.3 LTS` / `ok    Node.js                  v24.22.3` / `ok    bash                     5.2.21(1)-release` / `ok    Git                      git version 2.43.0` / `ok    Free disk (this folder)  953.8 GB` / `ok    Memory this system sees  2.9 GB` / `ok    systemd                  PID 1 is systemd` / `ok    Cgroup version           v2` / `ok    sudo                     present` / `ok    Script line endings      LF` / `All hard checks passed.` | constructed; user amina, a 3 GB memory cap in `.wslconfig`; the disk is the WSL disk file, which may grow to 1 TB |
+
+`bash tools/test-all.sh challenge-0-setup` on macOS on 2026-11-15: starter `pass 4, fail 0` (part 1 has no starter files to fix, and the script runs the check first), reference `pass 4, fail 0`.
